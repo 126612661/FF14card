@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扩列验证</title>
+    <style>
+        body { font-family: system-ui; max-width: 500px; margin: 2rem auto; padding: 1rem; text-align: center; }
+        input, button { padding: 12px; font-size: 1rem; margin-top: 1rem; border-radius: 30px; border: 1px solid #ccc; }
+        button { background: #5865F2; color: white; border: none; cursor: pointer; }
+        #contact { margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 20px; display: none; }
+        .error { color: red; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h2>🎮 扩列验证</h2>
+    <p>为了防止个人信息大范围泄露，请您回答这个简单的问题~</p>
+    <p><strong>问题：FF14任意一个整数版本的最后一个任务名</strong></p>
+    <input type="text" id="answer" placeholder="输入答案">
+    <br>
+    <button onclick="checkAnswer()">验证并获取联系方式</button>
+    <div id="contact">
+        <p>✅ 很高兴认识你~</p>
+        <p>🐧 QQ：2979912629</p>
+    </div>
+    <div id="errorMsg" class="error"></div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value.trim().toLowerCase();
+            // 正确答案（支持多个同义答案）
+            const correct = ['超越幻想，究极神兵','希望的灯火','苍穹之禁城','红莲之狂潮','暗影之逆焰','晓月之终途', '金曦之遗辉', '重生之境', '银海之天舟'];
+            if (correct.includes(answer)) {
+                document.getElementById('contact').style.display = 'block';
+                document.getElementById('errorMsg').innerHTML = '';
+            } else {
+                document.getElementById('errorMsg').innerHTML = '❌ 答案不对哦~';
+                document.getElementById('contact').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
